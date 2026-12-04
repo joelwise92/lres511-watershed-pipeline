@@ -1,4 +1,4 @@
-# Rebuild the full dataset and report for one watershed.
+# Rebuild the full dataset, report, and processing guide for one watershed.
 #
 # 1. Set the watershed's 12-digit HUC12 code below (keep the quotes),
 #    or set it to "random" to test a random watershed in the lower 48 states
@@ -47,6 +47,10 @@ if (!is.null(pick)) {
 }
 
 if (result == "completed") {
+  # Render the processing guide from the new results. It only reads stored
+  # results; a failure here gives a message and does not affect the data.
+  tryCatch(quarto::quarto_render("2_protocol/processing_guide.qmd", quiet = TRUE),
+           error = function(e) message("Processing guide not rendered: ", conditionMessage(e)))
   utils::browseURL("4_product/data_summary.html")   # open the report
 } else {
   message("Pipeline stopped: ", result)

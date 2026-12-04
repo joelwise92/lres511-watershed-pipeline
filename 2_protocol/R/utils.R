@@ -68,10 +68,13 @@ code_version <- function() {
   if (length(commit) == 0 || !is.null(attr(commit, "status"))) {
     return("not under git version control")
   }
-  # Only code and protocol files count: the pipeline's own outputs in
-  # 1_input/ and 4_product/ change on every run
+  # Only code and protocol files count. Files the pipeline itself writes are
+  # left out, since they change on every run: outputs in 1_input/ and
+  # 4_product/, the rendered processing guide, and the random-test log.
   dirty <- length(git(c("status", "--porcelain", "--untracked-files=no", "--",
-                        "2_protocol", "_targets.R", "run.R"))) > 0
+                        "2_protocol", "_targets.R", "run.R",
+                        ":(exclude)2_protocol/processing_guide.md",
+                        ":(exclude)2_protocol/testing_log.csv"))) > 0
   paste0("git commit ", commit[1], if (dirty) " (with uncommitted changes)" else "")
 }
 

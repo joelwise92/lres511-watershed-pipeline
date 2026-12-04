@@ -175,9 +175,16 @@ build_data_dictionary <- function(crosswalk_file, files) {
   # Summarize one vector of values: data type, range, and missing count
   summarize_values <- function(x) {
     type <- class(x)[1]
+    # Large whole numbers (IDs such as nhdplus_id) are written out in full,
+    # not in scientific notation, which would hide their digits
+    fmt <- function(v) {
+      if (is.numeric(v) && abs(v) >= 1e6 && v == round(v)) {
+        format(v, scientific = FALSE, big.mark = "")
+      } else format(v)
+    }
     rng <- if (is.numeric(x) || inherits(x, "Date")) {
       if (all(is.na(x))) NA_character_
-      else paste(format(min(x, na.rm = TRUE)), "to", format(max(x, na.rm = TRUE)))
+      else paste(fmt(min(x, na.rm = TRUE)), "to", fmt(max(x, na.rm = TRUE)))
     } else {
       paste(length(unique(stats::na.omit(x))), "distinct values")
     }

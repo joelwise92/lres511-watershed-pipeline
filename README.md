@@ -15,7 +15,7 @@ Author: Joel Wise, Montana State University
 3. Open `run.R` and set the watershed's 12-digit HUC12 code on the `huc12 <-` line (keep the quotes).
 4. Click **Source** (top right of the editor).
 
-`run.R` writes the HUC12 into `2_protocol/config/study_area.yml`, installs the exact package versions recorded in `renv.lock`, builds everything with `targets`, and opens the report. A first run takes several minutes, most of it downloading 27 years of LANDFIRE disturbance data. Later runs skip anything that hasn't changed.
+`run.R` writes the HUC12 into `2_protocol/config/study_area.yml`, installs the exact package versions recorded in `renv.lock`, builds everything with `targets`, renders the processing guide, and opens the report. A first run takes several minutes, most of it downloading 27 years of LANDFIRE disturbance data. Later runs skip anything that hasn't changed.
 
 To find a watershed's HUC12 code from a point on a map:
 
@@ -186,7 +186,8 @@ project/
 │   ├── eml_settings.yml        # title, abstract, creator, license for the EML
 │   ├── changelog.csv           # revisions of the data products
 │   ├── decision_log.md         # every processing decision and why
-│   ├── processing_guide.md     # how the pipeline works and how to adapt it
+│   ├── processing_guide.qmd    # source of the processing guide (code shown and run)
+│   ├── processing_guide.md     # rendered processing guide (generated; don't edit)
 │   └── testing_log.csv         # random-watershed test results
 ├── 3_incremental/              # intermediate files and targets cache (rebuilt; not in git)
 └── 4_product/                  # final data, report, dictionary, catalog, EML
@@ -194,7 +195,7 @@ project/
 
 ## Documentation
 
-- **`2_protocol/processing_guide.md`**: how each stage works, how to change settings or add a layer, and troubleshooting
+- **`2_protocol/processing_guide.md`**: how each stage works, with the code for each stage and its results for the pilot, how to change settings or add a layer, and troubleshooting. It is generated from `processing_guide.qmd` after every run
 - **`2_protocol/decision_log.md`**: every processing decision, the alternatives, and the reasons
 - **`4_product/data_summary.html`**: the report, including quality checks
 
