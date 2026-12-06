@@ -85,15 +85,15 @@ graph LR
   subgraph Graph
     direction LR
     x9909b451a6a56060(["config_file"]):::skipped --> x20aa1e7dd2a106e5(["config"]):::skipped
-    xe02c2571d852c737(["crosswalk_file"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::completed
-    xc2d4a571fb440c44(["dist_harmonized"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::completed
-    x49c5a259f866e134(["streams_final"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::completed
-    x7d9da8d4eef41d43(["roads_final"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::completed
-    x96fa40d90b30d366(["precip_harmonized"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::completed
-    x7e9ad4e53d95fda2(["watershed_final"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::completed
-    xb328fa0185948acb(["forest_harmonized"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::completed
-    x8ba8a7448a256f8f(["dem_harmonized"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::completed
-    x685b94d72ac8ff03(["soils_harmonized"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::completed
+    xe02c2571d852c737(["crosswalk_file"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::skipped
+    xc2d4a571fb440c44(["dist_harmonized"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::skipped
+    x49c5a259f866e134(["streams_final"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::skipped
+    x7d9da8d4eef41d43(["roads_final"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::skipped
+    x96fa40d90b30d366(["precip_harmonized"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::skipped
+    x7e9ad4e53d95fda2(["watershed_final"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::skipped
+    xb328fa0185948acb(["forest_harmonized"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::skipped
+    x8ba8a7448a256f8f(["dem_harmonized"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::skipped
+    x685b94d72ac8ff03(["soils_harmonized"]):::skipped --> xd51a29981d677d69(["data_dictionary"]):::skipped
     xc4bc6d3e5b7f128b(["watershed_file"]):::skipped --> x3e088d1f0c2e3f5b(["dem_file"]):::skipped
     x20aa1e7dd2a106e5(["config"]):::skipped --> x8ba8a7448a256f8f(["dem_harmonized"]):::skipped
     xc4bc6d3e5b7f128b(["watershed_file"]):::skipped --> x8ba8a7448a256f8f(["dem_harmonized"]):::skipped
@@ -114,9 +114,9 @@ graph LR
     x8ba8a7448a256f8f(["dem_harmonized"]):::skipped --> xb84d51ed57cfbfa1(["eml_file"]):::skipped
     x7e9ad4e53d95fda2(["watershed_final"]):::skipped --> xb84d51ed57cfbfa1(["eml_file"]):::skipped
     xe44fdcb296452b9b(["eml_settings_file"]):::skipped --> xb84d51ed57cfbfa1(["eml_file"]):::skipped
-    xd51a29981d677d69(["data_dictionary"]):::completed --> xb84d51ed57cfbfa1(["eml_file"]):::skipped
+    xd51a29981d677d69(["data_dictionary"]):::skipped --> xb84d51ed57cfbfa1(["eml_file"]):::skipped
     x685b94d72ac8ff03(["soils_harmonized"]):::skipped --> xb84d51ed57cfbfa1(["eml_file"]):::skipped
-    x527715c39972511d(["layer_catalog"]):::completed --> xb84d51ed57cfbfa1(["eml_file"]):::skipped
+    x527715c39972511d(["layer_catalog"]):::skipped --> xb84d51ed57cfbfa1(["eml_file"]):::skipped
     x49c5a259f866e134(["streams_final"]):::skipped --> xb84d51ed57cfbfa1(["eml_file"]):::skipped
     xc2d4a571fb440c44(["dist_harmonized"]):::skipped --> xb84d51ed57cfbfa1(["eml_file"]):::skipped
     x20aa1e7dd2a106e5(["config"]):::skipped --> xac5d2f5bf005cc31(["forest_files"]):::skipped
@@ -125,22 +125,22 @@ graph LR
     xac5d2f5bf005cc31(["forest_files"]):::skipped --> xb328fa0185948acb(["forest_harmonized"]):::skipped
     x20aa1e7dd2a106e5(["config"]):::skipped --> xb328fa0185948acb(["forest_harmonized"]):::skipped
     xe02c2571d852c737(["crosswalk_file"]):::skipped --> xb328fa0185948acb(["forest_harmonized"]):::skipped
-    x3e088d1f0c2e3f5b(["dem_file"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    x0147941e0c9b6b36(["dist_files"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    xb6fec7d330cee92a(["roads_file"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    x96fa40d90b30d366(["precip_harmonized"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    xa44be430655cbbc9(["precip_files"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    xb328fa0185948acb(["forest_harmonized"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    x549c323f5196a125(["streams_file"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    xc4bc6d3e5b7f128b(["watershed_file"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    x8ba8a7448a256f8f(["dem_harmonized"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    x7d9da8d4eef41d43(["roads_final"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    x49c5a259f866e134(["streams_final"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    xc2d4a571fb440c44(["dist_harmonized"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    xf701cf9b9a2f54c1(["soils_files"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    xac5d2f5bf005cc31(["forest_files"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    x7e9ad4e53d95fda2(["watershed_final"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
-    x685b94d72ac8ff03(["soils_harmonized"]):::skipped --> x527715c39972511d(["layer_catalog"]):::completed
+    x3e088d1f0c2e3f5b(["dem_file"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    x0147941e0c9b6b36(["dist_files"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    xb6fec7d330cee92a(["roads_file"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    x96fa40d90b30d366(["precip_harmonized"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    xa44be430655cbbc9(["precip_files"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    xb328fa0185948acb(["forest_harmonized"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    x549c323f5196a125(["streams_file"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    xc4bc6d3e5b7f128b(["watershed_file"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    x8ba8a7448a256f8f(["dem_harmonized"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    x7d9da8d4eef41d43(["roads_final"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    x49c5a259f866e134(["streams_final"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    xc2d4a571fb440c44(["dist_harmonized"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    xf701cf9b9a2f54c1(["soils_files"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    xac5d2f5bf005cc31(["forest_files"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    x7e9ad4e53d95fda2(["watershed_final"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
+    x685b94d72ac8ff03(["soils_harmonized"]):::skipped --> x527715c39972511d(["layer_catalog"]):::skipped
     x7939dc48b44d5337(["atlas14_file"]):::skipped --> xa44be430655cbbc9(["precip_files"]):::skipped
     x20aa1e7dd2a106e5(["config"]):::skipped --> xa44be430655cbbc9(["precip_files"]):::skipped
     xc4bc6d3e5b7f128b(["watershed_file"]):::skipped --> xa44be430655cbbc9(["precip_files"]):::skipped
@@ -152,14 +152,14 @@ graph LR
     xb328fa0185948acb(["forest_harmonized"]):::skipped --> xb72891f20a5b8df1(["report"]):::skipped
     x20aa1e7dd2a106e5(["config"]):::skipped --> xb72891f20a5b8df1(["report"]):::skipped
     xc2d4a571fb440c44(["dist_harmonized"]):::skipped --> xb72891f20a5b8df1(["report"]):::skipped
-    x527715c39972511d(["layer_catalog"]):::completed --> xb72891f20a5b8df1(["report"]):::skipped
+    x527715c39972511d(["layer_catalog"]):::skipped --> xb72891f20a5b8df1(["report"]):::skipped
     x8ba8a7448a256f8f(["dem_harmonized"]):::skipped --> xb72891f20a5b8df1(["report"]):::skipped
     x7d9da8d4eef41d43(["roads_final"]):::skipped --> xb72891f20a5b8df1(["report"]):::skipped
     x49c5a259f866e134(["streams_final"]):::skipped --> xb72891f20a5b8df1(["report"]):::skipped
     x685b94d72ac8ff03(["soils_harmonized"]):::skipped --> xb72891f20a5b8df1(["report"]):::skipped
     x7e9ad4e53d95fda2(["watershed_final"]):::skipped --> xb72891f20a5b8df1(["report"]):::skipped
     xa44be430655cbbc9(["precip_files"]):::skipped --> xb72891f20a5b8df1(["report"]):::skipped
-    xd51a29981d677d69(["data_dictionary"]):::completed --> xb72891f20a5b8df1(["report"]):::skipped
+    xd51a29981d677d69(["data_dictionary"]):::skipped --> xb72891f20a5b8df1(["report"]):::skipped
     x20aa1e7dd2a106e5(["config"]):::skipped --> xeba9d51f4b5fbea1(["roads_clipped"]):::skipped
     xc4bc6d3e5b7f128b(["watershed_file"]):::skipped --> xeba9d51f4b5fbea1(["roads_clipped"]):::skipped
     xb6fec7d330cee92a(["roads_file"]):::skipped --> xeba9d51f4b5fbea1(["roads_clipped"]):::skipped
@@ -2274,16 +2274,16 @@ knitr::kable(data.frame(layer        = catalog$layer,
                         code_version = catalog$code_version))
 ```
 
-| layer | retrieved | source_md5 | code_version |
-|:---|:---|:---|:---|
-| watershed_boundary | 2026-10-21 23:38:13 MDT | 7459bd2c… | git commit e86bfe5 (with uncommitted changes) |
-| dem | 2026-11-11 20:43:08 MST | ff9a9b65… | git commit e86bfe5 (with uncommitted changes) |
-| streams | 2026-10-12 17:13:48 MDT | not reco… | git commit e86bfe5 (with uncommitted changes) |
-| soils | 2026-11-11 20:43:13 MST | 35cc861f… | git commit e86bfe5 (with uncommitted changes) |
-| precip | 2026-11-11 21:44:33 MST | 69e13865… | git commit e86bfe5 (with uncommitted changes) |
-| forest | 2026-10-14 21:17:09 MDT | not reco… | git commit e86bfe5 (with uncommitted changes) |
-| disturbance | 2026-10-14 22:05:11 MDT | not reco… | git commit e86bfe5 (with uncommitted changes) |
-| roads | 2026-11-11 20:42:58 MST | 1317b574… | git commit e86bfe5 (with uncommitted changes) |
+| layer              | retrieved               | source_md5 | code_version       |
+|:-------------------|:------------------------|:-----------|:-------------------|
+| watershed_boundary | 2026-10-21 23:38:13 MDT | 7459bd2c…  | git commit 074a7e0 |
+| dem                | 2026-11-11 20:43:08 MST | ff9a9b65…  | git commit 074a7e0 |
+| streams            | 2026-10-12 17:13:48 MDT | not reco…  | git commit 074a7e0 |
+| soils              | 2026-11-11 20:43:13 MST | 35cc861f…  | git commit 074a7e0 |
+| precip             | 2026-11-11 21:44:33 MST | 69e13865…  | git commit 074a7e0 |
+| forest             | 2026-10-14 21:17:09 MDT | not reco…  | git commit 074a7e0 |
+| disturbance        | 2026-10-14 22:05:11 MDT | not reco…  | git commit 074a7e0 |
+| roads              | 2026-11-11 20:42:58 MST | 1317b574…  | git commit 074a7e0 |
 
 The first rows of the data dictionary:
 
@@ -2340,7 +2340,7 @@ The code version recorded in the catalog and EML:
 code_version()
 ```
 
-    [1] "git commit e86bfe5 (with uncommitted changes)"
+    [1] "git commit 074a7e0"
 
 The catalog records the commit that was current when it was last built.
 It says “with uncommitted changes” if code or protocol files had been
