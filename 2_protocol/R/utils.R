@@ -11,7 +11,28 @@ read_config <- function(path) {
   if (!grepl("^[0-9]{12}$", huc)) {
     stop("study_area$huc12 must be a 12-digit code, got: ", huc)
   }
-  cfg
+  set_landfire_email(cfg)
+}
+
+# LANDFIRE requires the requester's email with each request. It comes from
+# the LANDFIRE_EMAIL environment variable, saved once per computer in
+# ~/.Renviron (run.R asks for it on the first run), so each person who runs
+# the pipeline uses their own address and none is stored in the repository.
+# It fills every `email` entry in the config, so the config's structure, and
+# therefore every target downstream of it, is unchanged.
+set_landfire_email <- function(cfg) {
+  email <- Sys.getenv("LANDFIRE_EMAIL")
+  if (!grepl("^[^@[:space:]]+@[^@[:space:]]+\\.[^@[:space:]]+$", email)) {
+    stop("No email set for LANDFIRE requests. Run run.R, which asks for one, or add ",
+         "LANDFIRE_EMAIL=you@example.edu to ~/.Renviron and restart R.", call. = FALSE)
+  }
+  fill <- function(x) {
+    if (!is.list(x)) return(x)
+    if ("email" %in% names(x)) x[["email"]] <- email
+    for (n in names(x)) if (is.list(x[[n]])) x[[n]] <- fill(x[[n]])
+    x
+  }
+  fill(cfg)
 }
 
 # MD5 checksum of each file in a "; "-separated list of paths, returned in

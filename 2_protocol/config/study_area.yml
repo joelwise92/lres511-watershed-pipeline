@@ -17,7 +17,7 @@ precip:
   durations: ["30m", "60m", "06h"]
 
 forest:
-  email: "joel.wise@student.montana.edu"   # required by LANDFIRE for each request
+  email: ""   # filled from LANDFIRE_EMAIL on each computer; run.R asks for it
   products: ["LF2024_CC", "LF2024_CH"]
 
 disturbance:

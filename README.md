@@ -15,6 +15,7 @@ Author: Joel Wise, Montana State University
    On the first open, R may say "One or more packages recorded in the lockfile are not installed." That's expected. Don't try to fix it; step 4 installs them.
 3. Open `run.R` and set the watershed's 12-digit HUC12 code on the `huc12 <-` line (keep the quotes).
 4. Click **Source** (top right of the editor).
+   The first run asks for your email address in the Console, because LANDFIRE requires one with each request. It's saved on your computer (in `~/.Renviron`), not in the project, so you're only asked once.
 
 `run.R` writes the HUC12 into `2_protocol/config/study_area.yml`, installs the exact package versions recorded in `renv.lock`, builds everything with `targets`, renders the processing guide, and opens the report. A first run takes several minutes, most of it downloading 27 years of LANDFIRE disturbance data. Later runs skip anything that hasn't changed.
 

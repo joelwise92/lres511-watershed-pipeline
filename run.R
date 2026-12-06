@@ -33,6 +33,15 @@ if (!identical(cfg[i], new)) {
   message("Study area set to HUC12 ", huc12)
 }
 
+# LANDFIRE requires an email with each request. Ask once per computer and
+# save it in ~/.Renviron, outside the project, so it never goes into git.
+if (!nzchar(Sys.getenv("LANDFIRE_EMAIL"))) {
+  email <- trimws(readline("LANDFIRE requires an email address with each request. Your email: "))
+  cat("\nLANDFIRE_EMAIL=", email, "\n", sep = "", file = path.expand("~/.Renviron"), append = TRUE)
+  Sys.setenv(LANDFIRE_EMAIL = email)
+  message("Saved in ", path.expand("~/.Renviron"), "; you won't be asked again on this computer.")
+}
+
 # Run the pipeline, keeping any error message instead of stopping
 result <- tryCatch({ targets::tar_make(); "completed" },
                    error = function(e) conditionMessage(e))
