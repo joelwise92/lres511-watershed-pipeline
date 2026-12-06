@@ -5,6 +5,7 @@ format:
   html:
     embed-resources: true
     toc: true
+    toc-location: left
 execute:
   echo: false
   warning: false
@@ -353,6 +354,6 @@ knitr::kable(catalog[, c("layer", "source", "version", "retrieved",
 ## Data dictionary
 
 ```{r dictionary}
-knitr::kable(dictionary[, c("variable", "layer", "units", "data_type",
+knitr::kable(dictionary[, c("variable", "layer", "description", "units", "data_type",
                             "range", "n_missing", "processing")])
 ```

@@ -17,3 +17,7 @@ renv/library/
 .DS_Store
 .quarto
 labmate/
+
+4_product/*
+!4_product/README.md
+!4_product/data_summary.qmd
