@@ -21,3 +21,5 @@ labmate/
 4_product/*
 !4_product/README.md
 !4_product/data_summary.qmd
+
+2_protocol/*.html
