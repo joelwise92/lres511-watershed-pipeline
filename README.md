@@ -12,6 +12,7 @@ Author: Joel Wise, Montana State University
 
 1. Download or clone this repository.
 2. Open `project.Rproj` in RStudio. Always open the project this way, so R starts in the right folder.
+   On the first open, R may say "One or more packages recorded in the lockfile are not installed." That's expected. Don't try to fix it; step 4 installs them.
 3. Open `run.R` and set the watershed's 12-digit HUC12 code on the `huc12 <-` line (keep the quotes).
 4. Click **Source** (top right of the editor).
 
