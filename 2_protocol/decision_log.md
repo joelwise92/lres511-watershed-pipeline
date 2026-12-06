@@ -215,6 +215,7 @@ Each entry records a design decision about how the pipeline works for every wate
 - **Alternatives considered:** Keeping every download; a separate log per watershed.
 - **Reason:** Keeps the committed provenance record unambiguous. Test runs are documented in the testing log. Files shared across watersheds, such as the NOAA Atlas 14 volume grids, can't be matched to a watershed by name, so download the pilot's shared files again before trimming. Done on November 11, 2026: the pilot's precipitation was downloaded again, and the log was trimmed to one row per layer.
 - **Affects:** `1_input/retrieval_log.csv`.
+- **Update (2026-12-06):** Applied the same rule to `1_input/source_metadata/`: removed the DEM tile metadata and per-watershed files left by test runs (67 files), keeping only the pilot's 4 DEM tiles and the pilot's own files. Test runs write new source metadata files; leave them uncommitted. Affects: `1_input/source_metadata/`.
 
 ### 35. Automatic NOAA Atlas 14 volume lookup
 - **Decision:** `get_precip()` asks NOAA's point service which Atlas 14 volume covers the watershed, then finds that volume's download folder in `2_protocol/atlas14_volumes.csv`. The config's `volume_prefix` is "auto" by default and can be overridden. Where Atlas 14 has no coverage (Oregon and Washington), the pipeline stops with a clear message.
