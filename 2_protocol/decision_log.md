@@ -1,6 +1,6 @@
 # Decision log
 
-Each entry records a processing decision, the alternatives considered, and the reason for the choice, numbered in the order the decisions were made. Entries marked DRAFT are placeholders to confirm or change.
+Each entry records a design decision about how the pipeline works for every watershed: the decision, the alternatives considered, and the reason, numbered in the order the decisions were made. Later changes are added to an entry as dated updates rather than rewriting it. The record for a specific watershed is produced by each run (retrieval log, layer catalog, report, and testing log; see the README).
 
 ## Entry template
 
@@ -318,13 +318,13 @@ Each entry records a processing decision, the alternatives considered, and the r
 - **Alternatives considered:** Leaving all of `1_input/` out of git, as the project plan first described.
 - **Reason:** The pipeline downloads raw data again, so committing it would only add large files. The retrieval log and source metadata archive are small, are part of the planned metadata products, and can't be recreated: a later run gets new retrieval dates and possibly new provider versions.
 - **Affects:** `.gitignore`; `LICENSE`; README.
+- **Update (2026-12-06):** The pilot dataset is archived on HydroShare: Wise, J. (2026), https://doi.org/10.4211/hs.9e16fe4955d64edba1555e0f818cbfef, produced by code version 9dd7a2a. The deposit holds only the pilot's outputs (23 files) plus a README defining every file, variable, format, and abbreviation. `4_product/` is no longer tracked in git, except its README (pointing to the deposit) and `data_summary.qmd`, the source of the report, which the pipeline needs. Reasons: HydroShare holds the citable, permanent copy; the pipeline rebuilds the outputs for any HUC12 (confirmed by a test run by someone new to R, entry 54); outputs in git went out of date with every test run; and the deposit preserves the LF2024 layers, which LANDFIRE will stop serving once three newer updates are released. Affects: `.gitignore`; `4_product/README.md`; README.
 
 ### 50. Road source
 - **Decision:** USFS National Forest System roads from the Forest Service Enterprise Data Warehouse map service (`EDW_RoadBasic_01`, layer 0), queried for the watershed's bounding box in pages of 2,000 and kept where segments touch the watershed. Saved unchanged in NAD83 geographic coordinates, then reprojected and clipped like streams. Kept attributes: road number, name, GIS length (converted from miles to km), jurisdiction, route status, operational and objective maintenance levels, functional class, surface type, and vehicles the road is open to.
 - **Alternatives considered:** TIGER/Line roads; OpenStreetMap (the two other sources named in the project plan).
 - **Reason:** Forest roads are the roads most relevant to sediment delivery on national forest land, and the USFS layer carries their maintenance level and surface type, which TIGER and OpenStreetMap lack or record inconsistently. The limitation is coverage: county, state, and private roads are not included, and a watershed outside national forest land gets an empty roads layer. EDW updates daily, so the retrieval date is the effective version.
 - **Affects:** `get_roads.R`; `harmonize_grid.R`; `crosswalk.csv`; `_targets.R`; `metadata.R`; `data_summary.qmd`.
-- **Update (2026-12-06):** The pilot dataset is archived on HydroShare: Wise, J. (2026), https://doi.org/10.4211/hs.9e16fe4955d64edba1555e0f818cbfef, produced by code version 9dd7a2a. The deposit holds only the pilot's outputs (23 files) plus a README defining every file, variable, format, and abbreviation. `4_product/` is no longer tracked in git, except a README pointing to the deposit. Reasons: HydroShare holds the citable, permanent copy; the pipeline rebuilds the outputs for any HUC12 (confirmed by the labmate test, entry 54); outputs in git went out of date with every test run; and the deposit preserves the LF2024 layers, which LANDFIRE will stop serving once three newer updates are released. Affects: `.gitignore`; `4_product/README.md`; README.
 
 ### 51. USFS TreeMap
 - **Decision:** TreeMap, listed in the project plan for forest structure, was not attempted. LANDFIRE canopy cover and height (entry 40) provide forest structure for this project.
@@ -345,12 +345,17 @@ Each entry records a processing decision, the alternatives considered, and the r
 - **Affects:** `processing_guide.qmd`; `processing_guide.md`; `run.R`; README.
 
 ### 54. Reproducibility test by a first-time R user (2026-12-06)
-Someone who had never used R downloaded the repository as a ZIP and ran the pilot (HUC12 100301030801) on a Windows virtual machine, following only the README.
+- **Decision:** Test reproducibility by having someone who had never used R download the repository as a ZIP and run the pilot (HUC12 100301030801) on a Windows virtual machine, following only the README, then compare their outputs with mine.
+- **Alternatives considered:** Testing on my own computer only; a tester experienced with R, who would work around gaps in the documentation instead of exposing them.
+- **Reason:** A run by someone who wasn't involved, with no R experience, is the strictest test of whether the README alone is enough. The pipeline finished in about 10 minutes. The tester found two problems: (1) the renv message "One or more packages recorded in the lockfile are not installed," shown when the project first opens, looked like an error to fix, so the README now says it is expected and that `run.R` installs the packages; (2) `find_huc12()` failed for a point in New Mexico with "!anyNA(x) is not TRUE" because latitude and longitude were given in the wrong order and the function didn't check its input. `find_huc12()` now checks that both are numbers in valid ranges, explains a swapped or empty result, and returns only the HUC12 code, name, state, and area; with the correct order the point resolves to 130202030201 (Upper Tijeras Arroyo, NM).
+- **Result:** The tester's data dictionary matched mine for all 43 variables (same ranges and missing counts), so the pipeline reproduced the dataset exactly. The source checksums in the layer catalog matched only for the DEM. The other services (LANDFIRE, Soil Data Access, WBD, NHDPlus HR, NOAA Atlas 14, USFS roads) build a new file for each request, so the bytes differ even when the data are the same. The checksums identify a specific download, not the data content; comparing the data dictionaries is the test of whether the data reproduced.
+- **Affects:** README; `get_watershed.R`.
 
-Result: their data dictionary matched mine for all 43 variables (same ranges and missing counts), so the pipeline reproduced the dataset exactly. The source checksums in the layer catalog matched only for the DEM. The other services (LANDFIRE, Soil Data Access, WBD, NHDPlus HR, NOAA Atlas 14, USFS roads) build a new file for each request, so the bytes differ even when the data are the same. The checksums identify a specific download, not the data content; the data dictionary comparison is the test of whether the data reproduced.
-
-## 55. LANDFIRE email moved out of the repository (2026-12-06)
-LANDFIRE requires the requester's email with each request. It was stored in study_area.yml, so anyone running the pipeline sent requests under my address. It now comes from a LANDFIRE_EMAIL setting saved in each user's ~/.Renviron; run.R asks for it once per computer. read_config fills it into the config, so the config the pipeline sees is unchanged and nothing was re-downloaded. The email in eml_settings.yml stays: it is the dataset's contact address and belongs in the metadata.
+### 55. LANDFIRE email moved out of the repository (2026-12-06)
+- **Decision:** Read the email LANDFIRE requires with each request from a `LANDFIRE_EMAIL` setting in each user's `~/.Renviron`, instead of from `study_area.yml`. `run.R` asks for it once per computer, and `read_config()` fills it into the config.
+- **Alternatives considered:** Keeping my address in the config; asking each user to edit the config.
+- **Reason:** With the address in the committed config, anyone running the pipeline sent LANDFIRE requests under my email. Filling it in at read time leaves the config the pipeline sees unchanged, so nothing was re-downloaded. No LANDFIRE account is needed, only an email. The email in `eml_settings.yml` stays: it is the dataset's contact address and belongs in the metadata.
+- **Affects:** `study_area.yml`; `utils.R`; `run.R`; README.
 
 ### 56. Responses to instructor comments on the README (2026-12-06)
 - **Decision:** Added a platform note (tested on Windows; macOS and Linux need compilers and GDAL, GEOS, and PROJ to build packages from source); reframed the README around the research rather than the class; moved the report's table of contents to the left and added descriptions to its data dictionary; explained the Mermaid diagram, the dependency graph, and where to read the processing guide; and described the decision log as a design log, with the per-watershed record in the retrieval log, layer catalog, report, and testing log.
