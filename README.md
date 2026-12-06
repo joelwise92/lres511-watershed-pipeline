@@ -35,7 +35,7 @@ To test the pipeline on a random watershed, set `huc12 <- "random"` in `run.R`. 
 
 ## What it produces
 
-All in `4_product/`. These outputs are rebuilt by every run and are not kept in git; the pilot's outputs are archived on HydroShare (link above).
+All in `4_product/`. These outputs are rebuilt by every run and are not kept in git (only `data_summary.qmd`, the source of the report, is); the pilot's outputs are archived on HydroShare (link above).
 
 | File | Contents |
 | --- | --- |
@@ -58,7 +58,7 @@ Harmonized layers:
 | Disturbance history | `dist_last_harvest_year`, `dist_last_fire_year`, `dist_last_insect_year`, `dist_count`, `dist_last_severity` | Cloud-optimized GeoTIFF |
 | Roads | road number, name, length, jurisdiction, route status, maintenance levels, functional class, surface type, open for use to | GeoPackage |
 
-The outputs included in this repository are for the pilot watershed. Running another watershed replaces them on your computer.
+The pilot's outputs are in the HydroShare deposit. Running a watershed writes its outputs to `4_product/` on your computer: layer files are named by HUC12, so they accumulate, while the report, catalog, dictionary, and EML are replaced by the latest run.
 
 ## Data sources
 
@@ -195,12 +195,13 @@ project/
 │   ├── dist_type_groups.csv    # LANDFIRE disturbance type -> harvest, fire, insect, other
 │   ├── eml_settings.yml        # title, abstract, creator, license for the EML
 │   ├── changelog.csv           # revisions of the data products
-│   ├── decision_log.md         # every processing decision and why
+│   ├── decision_log.md         # design decisions and why (applies to every watershed)
 │   ├── processing_guide.qmd    # source of the processing guide (code shown and run)
 │   ├── processing_guide.md     # rendered processing guide (generated; don't edit)
 │   └── testing_log.csv         # random-watershed test results
 ├── 3_incremental/              # intermediate files and targets cache (rebuilt; not in git)
 └── 4_product/                  # final data, report, dictionary, catalog, EML (rebuilt; not in git; pilot archived on HydroShare)
+    └── data_summary.qmd        # source of the report (in git)
 ```
 
 ## Documentation
