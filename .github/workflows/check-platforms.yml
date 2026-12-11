@@ -1,0 +1,53 @@
+name: Check pipeline on Windows, macOS, and Linux
+
+on:
+  workflow_dispatch:   # run by hand from the Actions tab
+
+jobs:
+  pipeline:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false   # let every system finish even if one fails
+      matrix:
+        include:
+          - os: windows-latest
+            repo: https://packagemanager.posit.co/cran/2026-12-08
+          - os: ubuntu-latest
+            repo: https://packagemanager.posit.co/cran/__linux__/noble/2026-12-08
+          - os: macos-latest
+            repo: https://cloud.r-project.org
+    env:
+      LANDFIRE_EMAIL: ${{ secrets.LANDFIRE_EMAIL }}
+      # Install packages from a dated snapshot that has prebuilt versions
+      # matching renv.lock (Package Manager), or CRAN's binaries on macOS
+      RENV_CONFIG_REPOS_OVERRIDE: ${{ matrix.repo }}
+      # If arrow must build from source, download its prebuilt C++ library
+      NOT_CRAN: "true"
+      LIBARROW_BINARY: "true"
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install system libraries (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgdal-dev libgeos-dev libproj-dev libudunits2-dev \
+            libsqlite3-dev libglpk-dev libgmp3-dev libxml2-dev libcurl4-openssl-dev \
+            libssl-dev cmake
+
+      - name: Install system libraries (macOS)
+        if: runner.os == 'macOS'
+        run: brew install gdal geos proj udunits glpk gmp
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: renv          # same R version as renv.lock
+          use-public-rspm: false
+
+      - uses: r-lib/actions/setup-renv@v2   # renv::restore(), with caching
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Run run.R for the pilot watershed
+        run: Rscript run.R
