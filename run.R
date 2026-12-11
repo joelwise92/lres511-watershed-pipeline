@@ -60,7 +60,11 @@ if (result == "completed") {
   # results; a failure here gives a message and does not affect the data.
   tryCatch(quarto::quarto_render("2_protocol/processing_guide.qmd", quiet = TRUE),
            error = function(e) message("Processing guide not rendered: ", conditionMessage(e)))
-  utils::browseURL("4_product/data_summary.html")   # open the report
+  # Open the report when someone is at the computer. Automated runs (such as
+  # the GitHub platform tests) have no screen, so they skip this.
+  if (interactive()) utils::browseURL("4_product/data_summary.html")
 } else {
   message("Pipeline stopped: ", result)
+  # Automated runs exit with an error, so a stopped pipeline counts as a failure
+  if (!interactive()) quit(status = 1)
 }
