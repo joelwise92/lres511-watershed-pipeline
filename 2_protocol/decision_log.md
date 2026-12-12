@@ -363,3 +363,10 @@ Each entry records a design decision about how the pipeline works for every wate
 - **Alternatives considered:** Moving the crosswalk and disturbance groups to `1_input/`; splitting the decision log into design and per-watershed logs; generating the changelog from git.
 - **Reason:** The crosswalk and groups are hand-written rules, not data, so they stay with the protocol. The per-watershed record already exists in files each run produces, so a second log would duplicate it. The changelog tracks data revisions for the EML, which git commits don't map onto directly.
 - **Affects:** README; `data_summary.qmd`.
+
+### 57. Platform test on Windows, macOS, and Linux (2026-12-11)
+- **Decision:** Test the full pipeline (run.R for the pilot) on clean Windows, macOS, and Ubuntu 24.04 machines with GitHub Actions (.github/workflows/check-platforms.yml), run by hand, and compare each system's data dictionary with mine.
+- **Alternatives considered:** Testing on Windows only; testing on every push (too slow, since every run downloads the full dataset).
+- **Reason:** Instructor feedback asked for platform dependencies. Getting packages to install took four fixes: installing from a dated Posit Package Manager snapshot (2026-12-08) so prebuilt packages match renv.lock; pinning Ubuntu 24.04 to match that snapshot; adding system libraries on Linux (GLPK, GMP, libxml2, libnode, jq) and gettext on macOS; and updating cpp11 from 0.5.2 to 0.5.4, because R 4.6 removed internal functions that cpp11 0.5.2 used, so packages compiled from source (arrow) failed. run.R now exits with an error when run unattended and the pipeline stops, so failures are reported.
+- **Result:** All three systems completed the pipeline. Windows and Linux matched my data dictionary exactly (43 of 43 variables). macOS matched in 42 of 43; the DEM's range differed by 0.01 to 0.02 m (1646.77 to 2425.76 m vs. 1646.75 to 2425.75 m), most likely because macOS used a different GDAL version (3.13, from Homebrew) for bilinear resampling. The difference is far below the DEM's own vertical accuracy.
+- **Affects:** .github/workflows/check-platforms.yml; run.R; renv.lock; README (Platforms).

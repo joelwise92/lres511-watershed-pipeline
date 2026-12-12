@@ -12,7 +12,7 @@ Author: Joel Wise, Montana State University
 
 **Requirements:** R 4.6.1 and RStudio. Quarto comes with RStudio. Git is optional for running the pipeline, but with git installed the layer catalog and EML record the exact code version used. On Windows, installing [Rtools](https://cran.r-project.org/bin/windows/Rtools/) lets `renv` install exact package versions even after an R update (see the processing guide).
 
-**Platforms:** Developed and tested on Windows, where `renv` installs prebuilt packages. Several packages contain compiled C/C++ code (`sf`, `terra`, and their dependencies), so on macOS and Linux `renv` may build them from source. That needs a compiler (Xcode Command Line Tools on macOS; `build-essential` on Linux) and the GDAL, GEOS, and PROJ libraries (on Ubuntu: `sudo apt install libgdal-dev libgeos-dev libproj-dev libudunits2-dev`). The pipeline has not yet been tested end to end on macOS or Linux.
+**Platforms:** Tested end to end on Windows, macOS, and Ubuntu 24.04 with GitHub Actions (`.github/workflows/check-platforms.yml`, run from the Actions tab). All three reproduce the pilot dataset; on macOS, DEM elevations can differ by about 1–2 cm because of a different GDAL version (decision log entry 57). On macOS and Linux, some packages build from source, which needs a compiler and the GDAL, GEOS, and PROJ libraries; the workflow file lists the exact system libraries each platform needs.
 
 1. Download or clone this repository.
 2. Open `project.Rproj` in RStudio. Always open the project this way, so R starts in the right folder.
