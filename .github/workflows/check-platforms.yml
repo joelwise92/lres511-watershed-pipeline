@@ -13,16 +13,13 @@ jobs:
         include:
           - os: windows-latest
             repo: https://packagemanager.posit.co/cran/2026-12-08
-          - os: ubuntu-latest
+          - os: ubuntu-24.04   # pinned: the package snapshot is built for 24.04
             repo: https://packagemanager.posit.co/cran/__linux__/noble/2026-12-08
           - os: macos-latest
             repo: https://cloud.r-project.org
     env:
       LANDFIRE_EMAIL: ${{ secrets.LANDFIRE_EMAIL }}
-      # Install packages from a dated snapshot that has prebuilt versions
-      # matching renv.lock (Package Manager), or CRAN's binaries on macOS
       RENV_CONFIG_REPOS_OVERRIDE: ${{ matrix.repo }}
-      # If arrow must build from source, download its prebuilt C++ library
       NOT_CRAN: "true"
       LIBARROW_BINARY: "true"
     steps:
@@ -45,9 +42,25 @@ jobs:
           r-version: renv          # same R version as renv.lock
           use-public-rspm: false
 
+      - name: Install R's build libraries (macOS)
+        if: runner.os == 'macOS'
+        run: sudo Rscript -e 'source("https://mac.R-project.org/bin/install.R"); install.libs("gettext")'
+
       - uses: r-lib/actions/setup-renv@v2   # renv::restore(), with caching
 
       - uses: quarto-dev/quarto-actions/setup@v2
 
       - name: Run run.R for the pilot watershed
         run: Rscript run.R
+
+      - name: Save the results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: results-${{ matrix.os }}
+          path: |
+            4_product/data_summary.html
+            4_product/data_dictionary.csv
+            4_product/layer_catalog.csv
+            1_input/retrieval_log.csv
+            2_protocol/processing_guide.md
